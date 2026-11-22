@@ -122,6 +122,9 @@ function bijames(x::Matrix{Int64}; weights::Matrix{Float64}=[0 0.5; 0.5 0; 1 1],
 
     @assert alternative in [:two, :less, :greater] "alternative must be :two, :less, or :greater"
 
+    size(x) == (2, 2) && (x = vcat(x, [0 0]))
+    @assert size(x) == (3, 2) "x must be 2×2 or 3×2 integer matrix of cross-tabulated counts"
+
     bi_lcl = 0.0
     bi_ucl = 0.0
 
@@ -223,6 +226,9 @@ If 2×2 cross-tabulated counts matrix is provided, the last row is filled with z
 function bibang(x::Matrix{Int64}; weights::Matrix{Float64}=[0 0.5; 0.5 0; 1 1], conf::Float64=0.95, alternative::Symbol=:two)
 
     @assert alternative in [:two, :less, :greater] "alternative must be :two, :less, or :greater"
+
+    size(x) == (2, 2) && (x = vcat(x, [0 0]))
+    @assert size(x) == (3, 2) "x must be 2×2 or 3×2 integer matrix of cross-tabulated counts"
 
     bi_lcl = zeros(2)
     bi_ucl = zeros(2)
