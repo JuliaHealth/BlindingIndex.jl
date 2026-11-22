@@ -13,5 +13,6 @@ using Test
     y = [30 10; 12 28]
     @test bijames(y) == bijames(vcat(y, [0 0]))
     @test bibang(y) == bibang(vcat(y, [0 0]))
+    @test bijames([0 0; 0 0; 50 50]) == (bi_est = 1.0, bi_se = 0.0, bi_lcl = 1.0, bi_ucl = 1.0)
     
 end
