@@ -4,8 +4,6 @@ export bi
 export bijames
 export bibang
 export addmargins
-export nrow
-export ncol
 
 using Distributions
 
