@@ -64,6 +64,7 @@ function bi(x::Matrix{Int64}; weights::Matrix{Float64}=[0 0.5; 0.5 0; 1 1], conf
 
     size(x) == (2, 2) && (x = vcat(x, [0 0]))
     @assert size(x) == (3, 2) "x must be 2×2 or 3×2 integer matrix of cross-tabulated counts"
+    @assert all(>=(0), x) "x must not contain negative counts"
 
     jbi = bijames(x, weights=weights, conf=conf, alternative=alternative)
     bbi = bibang(x, weights=weights, conf=conf, alternative=alternative)
@@ -124,6 +125,7 @@ function bijames(x::Matrix{Int64}; weights::Matrix{Float64}=[0 0.5; 0.5 0; 1 1],
 
     size(x) == (2, 2) && (x = vcat(x, [0 0]))
     @assert size(x) == (3, 2) "x must be 2×2 or 3×2 integer matrix of cross-tabulated counts"
+    @assert all(>=(0), x) "x must not contain negative counts"
 
     bi_lcl = 0.0
     bi_ucl = 0.0
@@ -167,7 +169,7 @@ function bijames(x::Matrix{Int64}; weights::Matrix{Float64}=[0 0.5; 0.5 0; 1 1],
         v = (v1 + v2) / x1[nrow(x1), ncol(x1)]
 
         bi_est = (1 + pdk + (1 - pdk) * kd) / 2
-        bi_se = sqrt(v)
+        bi_se = sqrt(max(v, 0.0))
     end
 
     alpha = alternative === :two ? (1 - conf) / 2 : 1 - conf
@@ -229,6 +231,7 @@ function bibang(x::Matrix{Int64}; weights::Matrix{Float64}=[0 0.5; 0.5 0; 1 1], 
 
     size(x) == (2, 2) && (x = vcat(x, [0 0]))
     @assert size(x) == (3, 2) "x must be 2×2 or 3×2 integer matrix of cross-tabulated counts"
+    @assert all(>=(0), x) "x must not contain negative counts"
 
     bi_lcl = zeros(2)
     bi_ucl = zeros(2)
